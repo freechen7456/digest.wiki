@@ -10,7 +10,9 @@
 
 * [转换乱码中文文件名](#转换乱码中文文件名)
 
-* [iptables端口转发](iptables端口转发)
+* [iptables端口转发](#iptables端口转发)
+
+* [动态添加删除SCSI硬盘](#动态添加删除SCSI硬盘)
 
 ---
 
@@ -135,3 +137,35 @@ Step 5: Reload the sysctl configuration:
     
     # iptables -t nat -A PREROUTING -p tcp --dport 外部端口 -j DNAT --to-destination 内部IP:内部端口
     # iptables -t nat -A POSTROUTING -p tcp -s 内部IP --sport 内部端口 -j SNAT --to-source 外部IP:外部端口
+
+---
+
+## 动态添加删除SCSI硬盘
+
+第一步：将新硬盘插到机器上;
+
+第二步：以root用户运行命令：
+
+    # echo "scsi add-single-device x y z u" > /proc/scsi/scsi
+    其中：
+    　　x是硬盘所在SCSI控制器号(一般机器就一个SCSI控制器，所以就是0);
+    　　y是硬盘所在SCSI通道的编号(一般单通道的就是0，多通道的要看是哪个通道了);
+    　　z是硬盘的SCSI ID号(可以通过具体插入的硬盘插槽来判断);
+    　　u是硬盘的lun号(默认情况都是0)
+
+　　如果x y z参数不正确，系统是不能识别添加的硬盘的，可以通过查看/proc/scsi/scsi文件的内容来判断是否添加成功。添加好之后，这个文件中会多出一个设备。这个文件中包含系统识别到的所有SCSI设备的详细信息，包括厂商、型号、介质访问类型等。
+
+　　然后再看/proc/partition文件，发现已经识别出硬盘了！接下来就可以分区、格式化、使用了，由于使用parted分区工具不需要重新引导系统，所以整个添加硬盘的过程是不需要重启系统的。
+
+**如果要移除硬盘，那么可以这样操作：**
+
+第一步：以root用户运行命令：
+
+    # echo "scsi remove-single-device x y z u" > /proc/scsi/scsi
+    　　x y z u的定义同上
+
+第二步：物理上断开硬盘的连接。
+
+    # echo "- - -" >  /sys/class/scsi_host/host2/scan
+    　　host2一般是/sys/class/scsi_host/下最大的那个文件，也就相当于最后加入的设备。需要根据自己的系统情况而定
+    　　"- - -" 这三个-之间是有空格的
