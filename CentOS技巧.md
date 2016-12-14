@@ -2,6 +2,16 @@
 
 * [CentOS6关闭ipv6](#CentOS6关闭ipv6)
 
+* [CentOS7禁用IPV6](#CentOS7禁用IPV6)
+
+* [CentOS7更改网卡名到以前的eth0](#CentOS7更改网卡名到以前的eth0)
+
+* [配置DHCP](#配置DHCP)
+
+* [转换乱码中文文件名](#转换乱码中文文件名)
+
+* [iptables端口转发](iptables端口转发)
+
 ---
 
 ## CentOS6关闭ipv6
@@ -40,13 +50,13 @@
 
 ---
 
-## CentOS 7禁用IPV6 
+## CentOS7禁用IPV6 
 
 **最根本的解决方法：修改grub，在引导时就不加载IPV6模块**
 
     # vi /rtc/default/grub
     
-    GRUB_CMDLINE_LINUX="ipv6.disable-1 ..."
+    GRUB_CMDLINE_LINUX="ipv6.disable=1 ..."
     
     # grub2-mkconfig -o /boot/grub2/grub.cfg
 
@@ -85,3 +95,43 @@ Step 5: Reload the sysctl configuration:
 
 ---
 
+## CentOS7更改网卡名到以前的eth0
+
+    # vim /etc/default/grub
+    #在GRUB_CMDLINE_LINUX的最后，加上 net.ifnames=0 biosdevname=0 的参数
+    GRUB_CMDLINE_LINUX=”rd.lvm.lv=rootvg/usrlv rd.lvm.lv=rootvg/swaplv crashkernel=auto vconsole.keymap=us rd.lvm.lv=rootvg/rootlv vconsole.font=latarcyrheb-sun16 rhgb quiet net.ifnames=0 biosdevname=0”
+    
+    # grub2-mkconfig -o /boot/grub2/grub.cfg
+    # mv /etc/sysconfig/network-scripts/ifcfg-enxxxx /etc/sysconfig/network-scripts/ifcfg-eth0
+    # reboot
+
+---
+
+## 配置DHCP
+
+    # 查询机器名是否可用
+    # nslookup uniquehostname
+    
+    # 设置机器名
+    # echo "HOSTNAME=uniquehostname" >> /etc/sysconfig/network
+    
+    # 设置DHCP机器名
+    # echo "DHCP_HOSTNAME=uniquehostname" >> /etc/sysconfig/network-scripts/ifcfg-eth0
+
+---
+
+## 转换乱码中文文件名
+
+    # export LANG=zh_CN.GBK
+    # convmv -f gbk -t utf-8 ...
+
+---
+
+## iptables端口转发
+
+    # vi /etc/sysctl.conf
+    # net.ipv4.ip_forward = 1
+    # sysctl -p
+    
+    # iptables -t nat -A PREROUTING -p tcp --dport 外部端口 -j DNAT --to-destination 内部IP:内部端口
+    # iptables -t nat -A POSTROUTING -p tcp -s 内部IP --sport 内部端口 -j SNAT --to-source 外部IP:外部端口
