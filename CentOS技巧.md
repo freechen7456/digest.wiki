@@ -1,12 +1,12 @@
 # CentOS技巧
 
-* [CentOS6关闭ipv6](#CentOS6关闭ipv6)
+* [CentOS6关闭ipv6](#centos6关闭ipv6)
 
-* [CentOS7禁用IPV6](#CentOS7禁用IPV6)
+* [CentOS7禁用IPV6](#centos7禁用ipv6)
 
-* [CentOS7更改网卡名到以前的eth0](#CentOS7更改网卡名到以前的eth0)
+* [CentOS7更改网卡名到以前的eth0](#centos7更改网卡名到以前的eth0)
 
-* [配置DHCP](#配置DHCP)
+* [配置DHCP](#配置dhcp)
 
 * [转换乱码中文文件名](#转换乱码中文文件名)
 
