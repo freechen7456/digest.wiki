@@ -55,7 +55,7 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
 </tr>
 <tr>
     <td>java.vm.specification.name</td>
-    <td>Java  Virtual Machine specification name</td>
+    <td>Java Virtual Machine specification name</td>
 </tr>
 <tr>
     <td>java.vm.version</td>
@@ -142,3 +142,6 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
     <td>User's current working directory</td>
 </tr>
 </table>
+
+---
+
