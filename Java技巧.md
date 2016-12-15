@@ -24,124 +24,36 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
 
 ## System.getProperty()中的参数
 
-<table>
-<tr>
-    <th>Key</th>
-    <th>Value</th>
-</tr>
-<tr>
-    <td>java.version</td>
-    <td>Java Runtime Environment version</td>
-</tr>
-<tr>
-    <td>java.vendor</td>
-    <td>Java Runtime Environment vendor</td>
-</tr>
-<tr>
-    <td>java.vendor.url</td>
-    <td>Java vendor URL</td>
-</tr>
-<tr>
-    <td>java.home</td>
-    <td>Java installation directory</td>
-</tr>
-<tr>
-    <td>java.vm.specification.version</td>
-    <td>Java Virtual Machine specification version</td>
-</tr>
-<tr>
-    <td>java.vm.specification.vendor</td>
-    <td>Java Virtual Machine specification vendor</td>
-</tr>
-<tr>
-    <td>java.vm.specification.name</td>
-    <td>Java Virtual Machine specification name</td>
-</tr>
-<tr>
-    <td>java.vm.version</td>
-    <td>Java Virtual Machine implementation version</td>
-</tr>
-<tr>
-    <td>java.vm.vendor</td>
-    <td>Java Virtual Machine implementation vendor</td>
-</tr>
-<tr>
-    <td>java.vm.name</td>
-    <td>Java Virtual Machine implementation name</td>
-</tr>
-<tr>
-    <td>java.specification.version</td>
-    <td>Java Runtime Environment specification version</td>
-</tr>
-<tr>
-    <td>java.specification.vendor</td>
-    <td>Java Runtime Environment specification vendor</td>
-</tr>
-<tr>
-    <td>java.specification.name</td>
-    <td>Java Runtime Environment specification name</td>
-</tr>
-<tr>
-    <td>java.class.version</td>
-    <td>Java class format version number</td>
-</tr>
-<tr>
-    <td>java.class.path</td>
-    <td>Java class path</td>
-</tr>
-<tr>
-    <td>java.library.path</td>
-    <td>List of paths to search when loading libraries</td>
-</tr>
-<tr>
-    <td>java.io.tmpdir</td>
-    <td>Default temp file path</td>
-</tr>
-<tr>
-    <td>java.compiler</td>
-    <td>Name of JIT compiler to use</td>
-</tr>
-<tr>
-    <td>java.ext.dirs</td>
-    <td>Path of extension directory or directories</td>
-</tr>
-<tr>
-    <td>os.name</td>
-    <td>Operating system name</td>
-</tr>
-<tr>
-    <td>os.arch</td>
-    <td>Operating system architecture</td>
-</tr>
-<tr>
-    <td>os.version</td>
-    <td>Operating system version</td>
-</tr>
-<tr>
-    <td>file.separator</td>
-    <td>File separator ("/" on UNIX)</td>
-</tr>
-<tr>
-    <td>path.separator</td>
-    <td>Path separator (":" on UNIX)</td>
-</tr>
-<tr>
-    <td>line.separator</td>
-    <td>Line separator ("\n" on UNIX)</td>
-</tr>
-<tr>
-    <td>user.name</td>
-    <td>User's account name</td>
-</tr>
-<tr>
-    <td>user.home</td>
-    <td>User's home directory</td>
-</tr>
-<tr>
-    <td>user.dir</td>
-    <td>User's current working directory</td>
-</tr>
-</table>
+|Key|Value|
+|---|---|
+|java.version|Java Runtime Environment version|
+|java.vendor|Java Runtime Environment vendor|
+|java.vendor.url|Java vendor URL|
+|java.home|Java installation directory|
+|java.vm.specification.version|Java Virtual Machine specification version|
+|java.vm.specification.vendor|Java Virtual Machine specification vendor|
+|java.vm.specification.name|Java  Virtual Machine specification name|
+|java.vm.version|Java Virtual Machine implementation version|
+|java.vm.vendor|Java Virtual Machine implementation vendor|
+|java.vm.name|Java Virtual Machine implementation name|
+|java.specification.version|Java Runtime Environment specification version|
+|java.specification.vendor|Java Runtime Environment specification vendor|
+|java.specification.name|Java Runtime Environment specification name|
+|java.class.version|Java class format version number|
+|java.class.path|Java class path|
+|java.library.path|List of paths to search when loading libraries|
+|java.io.tmpdir|Default temp file path|
+|java.compiler|Name of JIT compiler to use|
+|java.ext.dirs|Path of extension directory or directories|
+|os.name|Operating system name|
+|os.arch|Operating system architecture|
+|os.version|Operating system version|
+|file.separator|File separator ("/" on UNIX)|
+|path.separator|Path separator (":" on UNIX)|
+|line.separator|Line separator ("\n" on UNIX)|
+|user.name|User's account name|
+|user.home|User's home directory|
+|user.dir|User's current working directory|
 
 ---
 
