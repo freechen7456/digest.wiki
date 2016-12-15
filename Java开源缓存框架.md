@@ -70,25 +70,25 @@
 
     Jofti可对在缓存层中(支持EHCache，JBossCache和OSCache)的对象或在支持Map接口的存储结构中的对象进行索引与搜索。这个框架还为对象在索引中的增删改提供透明的功能同样也为搜索提供易于使用的查询功能。
 
-    官方网站http://www.jofti.com/
+    官方网站 http://www.jofti.com/
 
 * **cache4j**
 
     cache4j是一个有简单API与实现快速的Java对象缓存。它的特性包括：在内存中进行缓存，设计用于多线程环境，两种实现：同步与阻塞，多种缓存清除策略：LFU, LRU, FIFO，可使用强引用(strong reference)与软引用(soft reference)存储对象。
 
-    官方网站http://cache4j.sourceforge.net/
+    官方网站 http://cache4j.sourceforge.net/
 
 * **Open Terracotta**
 
     一个JVM级的开源群集框架，提供：HTTP Session复制，分布式缓存，POJO群集，跨越群集的JVM来实现分布式应用程序协调(采用代码注入的方式，所以你不需要修改任何)。
 
-    官方网站http://terracotta.org/
+    官方网站 http://terracotta.org/
 
 * **sccache**
 
     SHOP.COM使用的对象缓存系统。sccache是一个in-process cache和二级、共享缓存。它将缓存对象存储到磁盘上。支持关联Key，任意大小的Key和任意大小的数据。能够自动进行垃圾收集。
 
-    官方网站http://code.google.com/p/sccache/
+    官方网站 http://code.google.com/p/sccache/
 
 * **Shoal**
 
