@@ -20,6 +20,8 @@
 
 * [升级Linux内核](#升级linux内核)
 
+* [启用关闭SELinux](#启用关闭selinux)
+
 ---
 
 ## CentOS 6关闭ipv6
@@ -307,3 +309,24 @@ https://docs.docker.com/engine/admin/systemd/
     \# gzip -9 < initrd > initrd-r.x.y.img  
     \# 复制initrd文件  
     \# cp initrd-r.x.y.img /boot
+
+---
+
+## 启用关闭SELinux
+
+    # 立即关闭selinux
+    # /usr/sbin/setenforce 0
+    # 立即启用selinux
+    # /usr/sbin/setenforce 1
+
+    # 全局关闭selinux
+    # 编辑/etc/selinux/config
+    # 修改SELINUX=enforcing为SELINUX=disabled
+
+    # selinux禁止访问没有策略类型httpd_sys_content_t的目录/文件
+    # 因此web服务和ftp服务的目录必须修改策略类型
+    # chcon system_u:object_r:httpd_sys_content_t:s0 hls/ -R
+
+http://www.wincold.com/archives/144.html
+
+http://www.serverlab.ca/tutorials/linux/web-servers-linux/configuring-selinux-policies-for-apache-web-servers/
