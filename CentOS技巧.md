@@ -20,43 +20,47 @@
 
 ---
 
-## CentOS6关闭ipv6
+## CentOS 6关闭ipv6
 
 1. 查看系统是否开启ipv6
-    
-    a）通过网卡属性查看
-    
-    命令：ifconfig
-    
-    注释：有 “inet6 addr: ...” 的表示开启了ipv6功能
-    
-    b）通过内核模块加载信息查看
-    
-    命令：lsmod | grep ipv6
+
+    * 通过网卡属性查看
+
+        命令：ifconfig
+
+        注释：有 “inet6 addr: ...” 的表示开启了ipv6功能
+
+    * 通过内核模块加载信息查看
+
+        命令：lsmod | grep ipv6
 
 1. ipv6关闭方法
-    
+
     在/etc/modprobe.d/dist.conf结尾添加
-    
+
     alias net-pf-10 off
-    
+
     alias ipv6 off
 
 1. ipv6开启方法
-    
-    a） 首先输入b）注释掉/etc/modprobe.d/dist.conf中
-    
-    alias net-pf-10 off
-    
-    alias ipv6 off
-    
-    看一下ipv6是否关闭：ifconfig
-    
-    c）添加ipv6模块：modprobe ipv6（不用重启）
+
+    1. 首先输入
+
+    1. 注释掉/etc/modprobe.d/dist.conf中
+
+        alias net-pf-10 off
+
+        alias ipv6 off
+
+        看一下ipv6是否关闭：ifconfig
+
+    1. 添加ipv6模块
+
+        modprobe ipv6（不用重启）
 
 ---
 
-## CentOS7禁用IPV6 
+## CentOS 7禁用IPV6 
 
 **最根本的解决方法：修改grub，在引导时就不加载IPV6模块**
 
