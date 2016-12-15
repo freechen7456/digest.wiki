@@ -22,6 +22,10 @@
 
 * [启用关闭SELinux](#启用关闭selinux)
 
+* [iptables允许passive](#iptables允许passive)
+
+* [vsftpd增加虚拟用户](#vsftpd增加虚拟用户)
+
 ---
 
 ## CentOS 6关闭ipv6
@@ -330,3 +334,65 @@ https://docs.docker.com/engine/admin/systemd/
 http://www.wincold.com/archives/144.html
 
 http://www.serverlab.ca/tutorials/linux/web-servers-linux/configuring-selinux-policies-for-apache-web-servers/
+
+---
+
+## iptables允许passive
+
+1. 安装nf_conntrack_ftp和nf_nat_ftp
+
+    \# modprobe nf_conntrack_ftp nf_nat_ftp
+
+1. 增加iptables规则
+
+    \# iptables -A INPUT -p tcp -m state --state NEW,RELATED,ESTABLISHED -m tcp --dport 21 -j ACCEPT
+
+---
+
+## vsftpd增加虚拟用户
+
+1. 在 */etc/vsftpd/vsftpd.conf* 最后增加如下配置
+
+    guest_enable=YES  
+    guest_username=ftp  
+    user_config_dir=/etc/vsftpd/vuser_conf  
+    virtual_use_local_privs=YES  
+    如果没有叫做ftp的用户，可以执行 useradd -d /home/vsftpd -s /sbin/nologin vsftpd 创建vsftpd用户，相应的guest_username=vsftpd
+
+1. 建立文件 */etc/vsftpd/vuser_passwd.txt* ，增加两行内容，其中奇数行为用户名，偶数行为密码
+
+    _username_  
+    _password_
+
+1. 使用BerkeleyDB生成用户认证用的db文件
+
+    \# db_load -T -t hash -f /etc/vsftpd/vuser_passwd.txt /etc/vsftpd/vuser_passwd.db  
+    如果BerkeleyDB未安装，可以执行 *yum install db4 db4-utils* 命令安装  
+    如果修改了密码，需要删除 */etc/vsftpd/vuser_passwd.db* 后重新生成
+
+1. 编辑/etc/pam.d/vsftpd，在最前面增加两行
+
+    auth       sufficient   /lib64/security/pam_userdb.so   db=/etc/vsftpd/vuser_passwd  
+    account    sufficient   /lib64/security/pam_userdb.so   db=/etc/vsftpd/vuser_passwd  
+    文件名要与 /etc/vsftpd/vsftpd.conf 中 pam_service_name 的内容一致
+
+1. 建立目录 /etc/vsftpd/vuser_conf ，建立文件 /etc/vsftpd/vuser_conf/_username_ ，设置虚拟用户的权限等
+
+    local_root=/home/vsftpd  
+    write_enable=YES  
+    anon_umask=022  
+    anon_world_readable_only=NO  
+    anon_upload_enable=YES  
+    anon_mkdir_write_enable=YES  
+    anon_other_write_enable=YES  
+    文件名要与虚拟用户名相同  
+    local_root为虚拟用户根目录，根据自己的配置进行修改
+
+1. 编辑/etc/vsftpd/chroot_list，增加一行，将锁定虚拟用户的根目录
+
+    _username_
+
+1. 重启vsftpd
+
+    \# service vsftpd restart
+
