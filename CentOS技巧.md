@@ -1,10 +1,10 @@
 # CentOS技巧
 
-* [CentOS6关闭ipv6](#centos6关闭ipv6)
+* [CentOS 6关闭ipv6](#centos-6关闭ipv6)
 
-* [CentOS7禁用IPV6](#centos7禁用ipv6)
+* [CentOS 7禁用IPV6](#centos-7禁用ipv6)
 
-* [CentOS7更改网卡名到以前的eth0](#centos7更改网卡名到以前的eth0)
+* [CentOS 7更改网卡名到以前的eth0](#centos-7更改网卡名到以前的eth0)
 
 * [配置DHCP](#配置dhcp)
 
@@ -13,6 +13,10 @@
 * [iptables端口转发](#iptables端口转发)
 
 * [动态添加删除SCSI硬盘](#动态添加删除scsi硬盘)
+
+* [CentOS 6配置Docker代理](#centos-6配置docker代理)
+
+* [CentOS 7配置Docker代理](#centos-7配置docker代理)
 
 ---
 
@@ -169,3 +173,33 @@ Step 5: Reload the sysctl configuration:
     # echo "- - -" >  /sys/class/scsi_host/host2/scan
     　　host2一般是/sys/class/scsi_host/下最大的那个文件，也就相当于最后加入的设备。需要根据自己的系统情况而定
     　　"- - -" 这三个-之间是有空格的
+
+---
+
+## CentOS 6配置Docker代理
+
+    # vi /etc/sysconfig/docker
+
+    HTTP_PROXY="代理服务器"
+    HTTPS_PROXY="${HTTP_PROXY}"
+    http_proxy="${HTTP_PROXY}"
+    https_proxy="${HTTPS_PROXY}"
+    export HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
+
+---
+
+## CentOS 7配置Docker代理
+
+https://docs.docker.com/engine/admin/systemd/
+
+    # mkdir /etc/systemd/system/docker.service.d
+    # vi /etc/systemd/system/docker.service.d/http-proxy.conf
+
+    Environment="HTTP_PROXY=http://proxy.example.com:80/" "NO_PROXY=localhost,127.0.0.1,docker-registry.somecorporation.com"
+
+    # sudo systemctl daemon-reload
+
+    # systemctl show --property=Environment docker
+    Environment=HTTP_PROXY=http://proxy.example.com:80/
+
+    # sudo systemctl restart docker
