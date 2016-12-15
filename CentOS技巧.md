@@ -18,6 +18,8 @@
 
 * [CentOS 7配置Docker代理](#centos-7配置docker代理)
 
+* [升级Linux内核](#升级linux内核)
+
 ---
 
 ## CentOS 6关闭ipv6
@@ -105,7 +107,7 @@ Step 5: Reload the sysctl configuration:
 
 ---
 
-## CentOS7更改网卡名到以前的eth0
+## CentOS 7更改网卡名到以前的eth0
 
     # vim /etc/default/grub
     #在GRUB_CMDLINE_LINUX的最后，加上 net.ifnames=0 biosdevname=0 的参数
@@ -207,3 +209,101 @@ https://docs.docker.com/engine/admin/systemd/
     Environment=HTTP_PROXY=http://proxy.example.com:80/
 
     # sudo systemctl restart docker
+
+---
+
+## 升级Linux内核
+
+1. 下载内核源码包
+
+    从http://www.kernel.org 下载内核，可以看到有stable, longterm等版本，longterm是比stable更稳定的版本，会长时间更新
+
+    Linux内核版本有两种：稳定版和开发版 ，Linux内核版本号由3个数字组成：r.x.y  
+    >    r: 主版本号  
+    >    x: 次版本号，偶数表示稳定版本；奇数表示开发中版本  
+    >    y: 修订版本号，表示修改的次数  
+
+1. 解压
+
+    \# xz –d linux-r.x.y.tar.xz  
+    \# tar -xf linux-r.x.y.tar
+
+1. 更新当前系统
+
+    \# yum update  
+    \# yum upgrade
+
+1. 安装编译内核需要的软件
+
+    \# 一口气安装编译时所需的一切工具  
+    \# yum groupinstall "Development Tools"  
+    \# 必须这样才能让 make *config 这个指令正确地执行  
+    \# yum install ncurses-devel  
+    \# 如果你没有 X 环境，这一条可以不用  
+    \# yum install qt-devel  
+    \# 创建 CentOS-6 内核时需要它们  
+    \# yum install hmaccalc zlib-devel binutils-devel elfutils-libelf-devel
+
+1. 查看当前系统内核
+
+    \# uname –r
+
+1. 拷贝当前系统的配置文件
+
+    \# cp /boot/config-2.6.32-358.11.1.el6.x86_64 .config
+
+1. 使用旧内核配置，并自动接受每个新增选项的默认设置
+
+    \# sh -c 'yes "" | make oldconfig'  
+    \# make menuconfig
+
+1. 编译
+
+    \# 清理上次编译的现场  
+    \# make mrproper  
+    \# 生成内核文件  
+    \# make -j8 bzImage  
+    \# 编译模块  
+    \# make -j8 modules  
+    \# 编译安装模块  
+    \# make -j8 modules_install  
+    > -j表示使用几个线程，不超过CPU核心数
+
+1. 安装
+
+    \# make install  
+    \# 没有initrd.img时手动创建  
+    \# mkinitramfs r.x.y -o /boot/initrd.img-r.x.y
+
+1. 修改Grub引导顺序
+
+    \# vi /boot/grub/grub.conf  
+    default=0
+
+1. 重启
+
+    \# reboot now
+
+1. 查看新内核
+
+    \# uname –r
+
+1. 手动修改initrd/initramfs
+
+    \# 解压initrd文件  
+    \# cp /boot/initrd-2.6.35.13.img /tmp  
+    \# cd /tmp  
+    \# ls  
+    initrd-r.x.y.img  
+    \# mkdir newinitrd  
+    \# cd newinitrd  
+    \# zcat ../initrd-r.x.y.img | cpio -i  
+    \# ls  
+    \# 编辑init文件  
+    \# vi init  
+    \# 重新打包  
+    \# find . | cpio –c –o > ../initrd  
+    \# cd ..  
+    \# gzip -9 < initrd > initrd-r.x.y.img  
+    \# 复制initrd文件  
+    \# cp initrd-r.x.y.img /boot
