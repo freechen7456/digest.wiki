@@ -26,6 +26,8 @@
 
 * [vsftpd增加虚拟用户](#vsftpd增加虚拟用户)
 
+* [man的节(section)](#man的节(section))
+
 ---
 
 ## CentOS 6关闭ipv6
@@ -396,3 +398,29 @@ http://www.serverlab.ca/tutorials/linux/web-servers-linux/configuring-selinux-po
 
     \# service vsftpd restart
 
+---
+
+## man的节(section)
+
+section|name|comment
+---|---|---
+1|用户命令
+User Commands|可由任何人启动的
+2|系统调用|即由内核提供的函数
+3|例程|即库函数
+4|设备|即/dev目录下的特殊文件
+5|文件格式描述|例如/etc/passwd
+6|游戏|不用解释啦
+7|杂项|例如宏命令包、惯例等
+8|系统管理员工具|只能由root启动
+9|其他（Linux特定的）|用来存放内核例行程序的文档
+
+1 ， 
+2 ， 。
+3 ， 。
+4 ， 。
+5 ， 。
+6 ， ！
+7 ， 。
+8 ， 。
+9 ， 。
