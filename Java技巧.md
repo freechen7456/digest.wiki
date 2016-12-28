@@ -1,5 +1,15 @@
 # Java技巧
 
+* [awt文本反锯齿](#awt文本反锯齿)
+
+* [swing文本反锯齿](#swing文本反锯齿)
+
+* [防止要求图形环境](#防止要求图形环境)
+
+* [System.getProperty()中的参数](#systemgetproperty中的参数)
+
+* [Java启动参数](#java启动参数)
+
 ---
 
 ## awt文本反锯齿
@@ -57,3 +67,10 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
 
 ---
 
+## Java启动参数
+
+[JDK7- Hotspot VM参数](http://www.oracle.com/technetwork/articles/java/vmoptions-jsp-140102.html)
+
+[JDK8+ windows版启动参数](http://docs.oracle.com/javase/8/docs/technotes/tools/windows/java.html)
+
+[JDK8+ *nix版启动参数](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html)
