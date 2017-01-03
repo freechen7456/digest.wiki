@@ -75,6 +75,6 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
 
 [JDK8+ *nix版启动参数](http://docs.oracle.com/javase/8/docs/technotes/tools/unix/java.html)
 
-查看VM默认参数
+查看VM预设参数
 
     -XX:+PrintFlagsFinal
