@@ -2,7 +2,9 @@
 
 * [从容器内访问外部服务器](#从容器内访问外部服务器)
 
-* [CentOS 6设置代理](CentOS%E6%8A%80%E5%B7%A7#centos-6%E9%85%8D%E7%BD%AEdocker%E4%BB%A3%E7%90%86)
+* [CentOS 6配置代理](CentOS%E6%8A%80%E5%B7%A7#centos-6%E9%85%8D%E7%BD%AEdocker%E4%BB%A3%E7%90%86)
+
+* [CentOS 7配置代理](CentOS%E6%8A%80%E5%B7%A7#centos-7%E9%85%8D%E7%BD%AEdocker%E4%BB%A3%E7%90%86)
 
 ---
 
