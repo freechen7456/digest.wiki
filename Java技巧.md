@@ -10,6 +10,8 @@
 
 * [Java启动参数](#java启动参数)
 
+* [Java网络设置](#java网络设置)
+
 ---
 
 ## awt文本反锯齿
@@ -78,3 +80,9 @@ http://docs.oracle.com/javase/tutorial/2d/text/renderinghints.html
 查看VM预设参数
 
     -XX:+PrintFlagsFinal
+
+---
+
+## Java网络设置
+
+JVM网络参数(http://docs.oracle.com/javase/7/docs/technotes/guides/net/properties.html)
