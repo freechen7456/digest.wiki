@@ -4,6 +4,8 @@
 
 * [取得进程PID](#取得进程PID)
 
+* [后台多进程](#后台多进程)
+
 ***
 
 ## 取得后台进程返回值
@@ -55,3 +57,49 @@ https://blog.csdn.net/wangxin6722513/article/details/44080313
       echo "$PID is running"
       # Do something knowing the pid exists, i.e. the process with $PID is running
     fi
+
+http://weyo.me/pages/techs/linux-get-pid/
+
+***
+
+## 后台多进程
+
+    # Ctrl+C清理处理
+    trap "exec ${JOB_BG_CTRL_FIFO_FD}>&-; exec ${JOB_BG_CTRL_FIFO_FD}<&-; exit 1" 2
+
+    # 创建后台进程返回结果用通信管道文件，绑定文件句柄
+    mkfifo ${JOB_BG_CTRL_FIFO_NAME}
+    eval "exec ${JOB_BG_CTRL_FIFO_FD}<>${JOB_BG_CTRL_FIFO_NAME}"
+    rm -f ${JOB_BG_CTRL_FIFO_NAME}
+
+    # 根据后台进程数，初始化通信管道内容
+    for ((i=0;i<${BG_JOB_CNT};j++})) {
+      echo "" > &${JOB_BG_CTRL_FIFO_FD}
+    }
+
+    # 循环直到所有后台进程结束
+    while true; do
+      # 等待直到某个后台进程结束
+      read -u ${JOB_BG_CTRL_FIFO_FD} bg_job_result
+      # 后台进程成功
+      if [ ${bg_job_result} == "0" ]; then
+        # 如果所有后台进程结束，终止循环
+        if [ ${all_bg_job_done} == "1" ]; then
+          break;
+        fi
+      # 后台进程失败
+      else
+        # 如果需要重试，则在通信管道里增加一条初始记录
+        if [ ${need_retry} == "1" ]; then
+          echo "" > &${JOB_BG_CTRL_FIFO_FD}
+        fi
+      fi
+      {
+        # 后台进程处理
+        # 输出后台进程结果到通信管道
+        echo _job_result_ > &${JOB_BG_CTRL_FIFO_FD}
+      } &
+    done
+    wait
+
+改编自 https://blog.csdn.net/u013694670/article/details/67694195
