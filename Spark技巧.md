@@ -1,9 +1,10 @@
 # Spark技巧
 
-* [设置Spark属性](#设置Spark属性)
+* [设置Spark属性](#设置spark属性)
 
-* [查看Spark属性](#查看Spark属性)
+* [查看Spark属性](#查看spark属性)
 
+* [Spark属性一览](Spark属性一览)
 ***
 
 ## 设置Spark属性
