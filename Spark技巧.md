@@ -287,7 +287,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ### Spark History Server的环境变量：
 
 |属性名称|含义|
-|---|---|---|
+|---|---|
 |SPARK_DAEMON_MEMORY|Memory to allocate to the history server (default: 512m).|
 |SPARK_DAEMON_JAVA_OPTS|JVM options for the history server (default: none).|
 |SPARK_PUBLIC_DNS| |
@@ -316,7 +316,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 可以在spark-env.sh中设置如下变量：
 
 |环境变量|含义|
-|---|---|---|
+|---|---|
 |JAVA_HOME|Java安装的路径|
 |PYSPARK_PYTHON|PySpark用到的Python二进制执行文件路径|
 |SPARK_LOCAL_IP|机器绑定的IP地址|
