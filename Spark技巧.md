@@ -53,6 +53,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 运行环境
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.driver.extraClassPath|(none)|附加到driver的classpath的额外的classpath实体。|
 |spark.driver.extraJavaOptions|(none)|传递给driver的JVM选项字符串。例如GC设置或者其它日志设置。注意，在这个选项中设置Spark属性或者堆大小是不合法的。Spark属性需要用--driver-class-path设置。|
 |spark.driver.extraLibraryPath|(none)|指定启动driver的JVM时用到的库路径|
@@ -76,6 +77,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## Shuffle行为
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.reducer.maxMbInFlight|48|从递归任务中同时获取的map输出数据的最大大小（mb）。因为每一个输出都需要我们创建一个缓存用来接收，这个设置代表每个任务固定的内存上限，所以除非你有更大的内存，将其设置小一点|
 |spark.shuffle.blockTransferService|netty|实现用来在executor直接传递shuffle和缓存块。有两种可用的实现：netty和nio。基于netty的块传递在具有相同的效率情况下更简单|
 |spark.shuffle.compress|true|是否压缩map操作的输出文件。一般情况下，这是一个好的选择。|
@@ -94,17 +96,19 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## Spark SQL
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.sql.inMemoryColumnarStorage.compressed|true|自动对内存中的列式存储进行压缩|
 |spark.sql.inMemoryColumnarStorage.batchSize|10000|列式缓存时的每个批处理的大小。如果将这个值调大可能会导致内存不够的异常，所以在设置这个的参数的时候得注意你的内存大小|
 |spark.sql.parquet.compressed.codec|snappy|使用哪种压缩编码器。可选的选项包括uncompressed/snappy/gzip/lzo|
 |spark.sql.codegen|false|把每条查询的语句在运行时编译为java的二进制代码。这有什么作用呢？它可以提高大型查询的性能，但是如果进行小规模的查询的时候反而会变慢，就是说直接用查询反而比将它编译成为java的二进制代码快。所以在优化这个选项的时候要视情况而定。|
 |spark.sql.shuffle.partitions|200|配置join或者聚合操作shuffle数据时分区的数量|
-|spark.sql.autoBroadcastJoinThreshold||10485760(10m)|
+|spark.sql.autoBroadcastJoinThreshold|10485760(10m)|
 ||配置一个表的最大大小(byte)。当执行join操作时，这个表将会广播到所有的worker节点。可以将值设置为-1来禁用广播。|
 
 ## Spark UI
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.eventLog.compress|false|是否压缩事件日志。需要spark.eventLog.enabled为true|
 |spark.eventLog.dir|file:///tmp/spark-events|Spark事件日志记录的基本目录。在这个基本目录下，Spark为每个应用程序创建一个子目录。各个应用程序记录日志到直到的目录。用户可能想设置这为统一的地点，像HDFS一样，所以历史文件可以通过历史服务器读取|
 |spark.eventLog.enabled|false|是否记录Spark的事件日志。这在应用程序完成后，重新构造web UI是有用的|
@@ -116,6 +120,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 压缩和序列化
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.broadcast.compress|true|在发送广播变量之前是否压缩它|
 |spark.closure.serializer|org.apache.spark.serializer.JavaSerializer|闭包用到的序列化类。目前只支持java序列化器|
 |spark.io.compression.codec|snappy|压缩诸如RDD分区、广播变量、shuffle输出等内部数据的编码解码器。默认情况下，Spark提供了三种选择：lz4、lzf和snappy，你也可以用完整的类名来制定。|
@@ -134,6 +139,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 运行时行为
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.broadcast.blockSize|4096|TorrentBroadcastFactory传输的块大小，太大值会降低并发，太小的值会出现性能瓶颈|
 |spark.broadcast.factory|org.apache.spark.broadcast.TorrentBroadcastFactory|broadcast实现类|
 |spark.cleaner.ttl|(infinite)|spark记录任何元数据（stages生成、task生成等）的持续时间。定期清理可以确保将超期的元数据丢弃，这在运行长时间任务是很有用的，如运行7*24的sparkstreaming任务。RDD持久化在内存中的超期数据也会被清理|
@@ -153,6 +159,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 网络
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.driver.host|(local hostname)|driver监听的主机名或者IP地址。这用于和executors以及独立的master通信|
 |spark.driver.port|(random)|driver监听的接口。这用于和executors以及独立的master通信|
 |spark.fileserver.port|(random)|driver的文件服务器监听的端口|
@@ -171,6 +178,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 调度相关属性
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.task.cpus|1|为每个任务分配的内核数|
 |spark.task.maxFailures|4|Task的最大重试次数|
 |spark.scheduler.mode|FIFO|Spark的任务调度模式，还有一种Fair模式|
@@ -189,6 +197,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 动态分配
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.dynamicAllocation.enabled|false|是否开启动态资源搜集|
 |spark.dynamicAllocation.executorIdleTimeout|600| |
 |spark.dynamicAllocation.initialExecutors|spark.dynamicAllocation.minExecutors| |
@@ -200,6 +209,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 安全
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.authenticate|false|是否Spark验证其内部连接。如果不是运行在YARN上，请看spark.authenticate.secret|
 |spark.authenticate.secret|None|设置Spark两个组件之间的密匙验证。如果不是运行在YARN上，但是需要验证，这个选项必须设置|
 |spark.core.connection.auth.wait.timeout|30|连接时等待验证的实际。单位为秒|
@@ -213,6 +223,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## 加密
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.ssl.enabled|false|是否开启ssl|
 |spark.ssl.enabledAlgorithms|Empty|JVM支持的加密算法列表，逗号分隔|
 |spark.ssl.keyPassword|None| |
@@ -225,6 +236,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ## Spark Streaming
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.streaming.blockInterval|200|在这个时间间隔（ms）内，通过Spark Streaming receivers接收的数据在保存到Spark之前，chunk为数据块。推荐的最小值为50ms|
 |spark.streaming.receiver.maxRate|infinite|每秒钟每个receiver将接收的数据的最大记录数。有效的情况下，每个流将消耗至少这个数目的记录。设置这个配置为0或者-1将会不作限制|
 |spark.streaming.receiver.writeAheadLogs.enable|false|Enable write ahead logs for receivers. All the input data received through receivers will be saved to write ahead logs that will allow it to be recovered after driver failures|
@@ -235,6 +247,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ### Spark On YARN
 
 |属性名称|默认值|含义|
+|---|---|---|
 |spark.yarn.am.memory|512m|client 模式时，am的内存大小；cluster模式时，使用spark.driver.memory变量|
 |spark.driver.cores|1|claster模式时，driver使用的cpu核数，这时候driver运行在am中，其实也就是am和核数；client模式时，使用spark.yarn.am.cores变量|
 |spark.yarn.am.cores|1|client 模式时，am的cpu核数|
@@ -274,6 +287,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ### Spark History Server的环境变量：
 
 |属性名称|含义|
+|---|---|---|
 |SPARK_DAEMON_MEMORY|Memory to allocate to the history server (default: 512m).|
 |SPARK_DAEMON_JAVA_OPTS|JVM options for the history server (default: none).|
 |SPARK_PUBLIC_DNS| |
@@ -282,6 +296,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 ### Spark History Server的属性：
 
 |属性名称|默认|含义|
+|---|---|---|
 |spark.history.provider|org.apache.spark.deploy.history.FsHistoryProvide|应用历史后端实现的类名。 目前只有一个实现, 由Spark提供, 它查看存储在文件系统里面的应用日志|
 |spark.history.fs.logDirectory|file:/tmp/spark-events| |
 |spark.history.updateInterval|10|以秒为单位，多长时间Spark history server显示的信息进行更新。每次更新都会检查持久层事件日志的任何变化。|
@@ -301,6 +316,7 @@ __`Spark Web UI`__ 在 __`Environment`__ 标签中列出了所有的Spark属性�
 可以在spark-env.sh中设置如下变量：
 
 |环境变量|含义|
+|---|---|---|
 |JAVA_HOME|Java安装的路径|
 |PYSPARK_PYTHON|PySpark用到的Python二进制执行文件路径|
 |SPARK_LOCAL_IP|机器绑定的IP地址|
