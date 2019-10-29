@@ -208,7 +208,7 @@ https://docs.docker.com/engine/admin/systemd/
 
     # mkdir /etc/systemd/system/docker.service.d
     # vi /etc/systemd/system/docker.service.d/http-proxy.conf
-
+    [Service]
     Environment="HTTP_PROXY=http://proxy.example.com:80/" "NO_PROXY=localhost,127.0.0.1,docker-registry.somecorporation.com"
 
     # sudo systemctl daemon-reload
